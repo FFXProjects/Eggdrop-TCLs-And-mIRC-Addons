@@ -16,6 +16,7 @@ The repository brings together tools for IRC channel management, authentication,
 | --- | --- | --- | --- |
 | [FFX AutoLimit System](./Channel-Management/AutoLimit/) | v0.1.0-alpha | Alpha — live tested | MIT |
 | [FFX AKA System](./Channel-Management/AKA/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
+| [FFX AutoInvite](./Channel-Management/AutoInvite/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
 | [GiveOP & TakeOP](./Channel-Management/GiveOP/) | v2.0.0 | Live tested | Distribution pending |
 | [FFX Ban System — Eggdrop Tcl](./Channel-Management/Ban-System/) | v2.0.0 | Live tested; Tcl source distribution pending | Historical rights pending |
 | [FFX Ban System — mIRC Addon](./Channel-Management/Ban-System/) | v1.0.0 | Basic live integration tested | See project documentation |
@@ -104,6 +105,55 @@ Nickname associations are based on observed evidence and should not be treated a
 
 ---
 
+## FFX AutoInvite
+
+**Latest release: v0.1.0-alpha — December 20, 2026**
+
+A simple and lightweight automatic invitation utility for Eggdrop IRC bots.
+
+FFX AutoInvite invites authorized users to a configured destination channel when they join an explicitly enabled source channel.
+
+### Key Features
+
+- Single JOIN event binding
+- Independent per-channel activation
+- Configurable destination channel
+- Configurable local permission flag
+- Local +I permission by default
+- Automatic IRC invitations
+- Private NOTICE notifications
+- Destination channel operator verification
+- No unnecessary invitations to existing destination members
+- No timers
+- No databases
+- No external dependencies beyond Eggdrop and Tcl
+
+### Example
+
+Enable AutoInvite on a source channel:
+
+    .chanset #YourChannel +ffxautoinvite
+
+Grant the required local permission:
+
+    .chattr YourHandle |+I #YourChannel
+
+Authorized users will receive an invitation to the configured destination when they join the source channel, provided that the bot is present and opped in the destination and the user is not already there.
+
+**Requirements:** Eggdrop 1.10.x and Tcl 8.6 or newer.
+
+**Live test network:** DALnet.
+
+**Testing:** Live functional testing and 11/11 mocked Tcl regression checks passed.
+
+**Historical reference:** Auto Invite Tcl 1.0 by BLaCkShaDoW (BLaCkShaDoW Productions).
+
+**License:** MIT, applicable to the independent FFX implementation.
+
+[Source code and full documentation](./Channel-Management/AutoInvite/)
+
+---
+
 ## GiveOP & TakeOP
 
 Modernized channel operator management utilities for authorized Eggdrop users.
@@ -173,15 +223,21 @@ Our development principles include:
 - Controlled testing before public releases
 - Respect for historical developers and original contributions
 
+We believe that a simple task should have a simple solution. New functionality should not introduce unnecessary complexity or resource consumption.
+
 ## Access Control
 
 Scripts use Eggdrop's native user records and permission flags.
 
 Some legacy management scripts use the independent global custom flags +M and +N; follow each individual project's documentation when assigning permissions.
 
-FFX AutoLimit uses native global/channel owner and master flags for write access, with channel operators receiving read-only access.
-
-FFX AKA uses the configurable global custom flag +M for authorized nickname lookups.
+| Project | Access Control |
+| --- | --- |
+| FFX AutoLimit | Native global/channel owner and master flags; operator read-only access |
+| FFX AKA | Configurable global custom flag +M |
+| FFX AutoInvite | Configurable local custom flag +I |
+| GiveOP & TakeOP | Global custom flag +M |
+| FFX Ban System | See individual project documentation |
 
 Always restrict privileged access to trusted users.
 
@@ -189,10 +245,11 @@ Always restrict privileged access to trusted users.
 
 IRCHistory and DALnet are the primary test networks for active FFX Eggdrop development.
 
-| Project | Live Testing |
-| --- | --- |
-| FFX AutoLimit System | IRCHistory and DALnet |
-| FFX AKA System | DALnet |
+| Project | Live Testing | Mocked Regression Tests |
+| --- | --- | --- |
+| FFX AutoLimit System | IRCHistory and DALnet | 78/78 PASS |
+| FFX AKA System | DALnet | 29/29 PASS |
+| FFX AutoInvite | DALnet | 11/11 PASS |
 
 Older utilities retain their network-specific requirements and testing status.
 
@@ -215,6 +272,7 @@ Licensing is defined **per project**. Do not assume that one license applies to 
 
 - FFX AutoLimit System: MIT License.
 - FFX AKA System: MIT License.
+- FFX AutoInvite: MIT License, applicable to the independent FFX implementation.
 - XLogin utilities: MIT License.
 - Historical or modernized legacy projects: see their individual copyright, credits, and distribution notices.
 
