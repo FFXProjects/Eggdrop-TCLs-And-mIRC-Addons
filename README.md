@@ -14,19 +14,19 @@ The repository brings together tools for IRC channel management, authentication,
 
 | Project | Version | Testing / Release Status | License / Distribution |
 | --- | --- | --- | --- |
-| [FFX AutoLimit System](./Channel-Management/AutoLimit/) | v0.1.0-alpha | Alpha — live tested | MIT |
-| [FFX AKA System](./Channel-Management/AKA/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
-| [FFX AutoInvite](./Channel-Management/AutoInvite/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
-| [GiveOP & TakeOP](./Channel-Management/GiveOP/) | v2.0.0 | Live tested | Distribution pending |
-| [FFX Ban System — Eggdrop Tcl](./Channel-Management/Ban-System/) | v2.0.0 | Live tested; Tcl source distribution pending | Historical rights pending |
-| [FFX Ban System — mIRC Addon](./Channel-Management/Ban-System/) | v1.0.0 | Basic live integration tested | See project documentation |
+| [FFX AutoLimit System](./Channel%20Management/AutoLimit/) | v0.1.0-alpha | Alpha — live tested | MIT |
+| [FFX AKA System](./Channel%20Management/AKA%20System/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
+| [FFX AutoInvite](./Channel%20Management/Command%20Channel%20Invite/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
+| [GiveOP & TakeOP](./Channel%20Management/GiveOP/) | v2.0.0 | Live tested | Distribution pending |
+| [FFX Ban System — Eggdrop Tcl](./Channel%20Management/Ban%20System/) | v2.0.0 | Live tested; Tcl source distribution pending | Historical rights pending |
+| [FFX Ban System — mIRC Addon](./Channel%20Management/Ban%20System/) | v1.0.0 | Basic live integration tested | See project documentation |
 
 ### IRCu / Undernet Authentication
 
 | Project | Version | Status | License |
 | --- | --- | --- | --- |
-| [XLogin — Standard](./IRCu-Undernet/xlogin.tcl) | v2.0.0 | Testing | MIT |
-| [XLogin — IRC Operator](./IRCu-Undernet/xlogin-ircop.tcl) | v2.0.0 | Testing | MIT |
+| [XLogin — Standard](./IRCu%20Undernet/xlogin.tcl) | v2.0.0 | Testing | MIT |
+| [XLogin — IRC Operator](./IRCu%20Undernet/xlogin-ircop.tcl) | v2.0.0 | Testing | MIT |
 
 ---
 
@@ -55,7 +55,7 @@ An original, configurable automatic channel limit management system for Eggdrop.
 
 **Testing:** Live functional testing and 78/78 mocked Tcl regression checks passed. The release remains Alpha pending broader interoperability and extended-duration testing.
 
-[Source code and full documentation](./Channel-Management/AutoLimit/)
+[Source code and full documentation](./Channel%20Management/AutoLimit/)
 
 ---
 
@@ -101,7 +101,7 @@ Nickname associations are based on observed evidence and should not be treated a
 
 **License:** MIT.
 
-[Source code and full documentation](./Channel-Management/AKA/)
+[Source code and full documentation](./Channel%20Management/AKA%20System/)
 
 ---
 
@@ -150,7 +150,7 @@ Authorized users will receive an invitation to the configured destination when t
 
 **License:** MIT, applicable to the independent FFX implementation.
 
-[Source code and full documentation](./Channel-Management/AutoInvite/)
+[Source code and full documentation](./Channel%20Management/Command%20Channel%20Invite/)
 
 ---
 
@@ -162,7 +162,7 @@ Modernized channel operator management utilities for authorized Eggdrop users.
 - Access: global custom Eggdrop flag +M
 - Status: live tested; distribution status pending
 
-[Project documentation](./Channel-Management/GiveOP/)
+[Project documentation](./Channel%20Management/GiveOP/)
 
 ---
 
@@ -182,7 +182,7 @@ A modernization of historical Eggdrop ban management scripts, together with a se
 
 **mIRC Addon:** v1.0.0 — basic live integration tested.
 
-[Project, documentation and credits](./Channel-Management/Ban-System/)
+[Project, documentation and credits](./Channel%20Management/Ban%20System/)
 
 ### Historical Attribution
 
@@ -198,8 +198,8 @@ Historical contributions and distribution rights are respected. Modernization do
 
 Authentication utilities for IRCu / Undernet services.
 
-- [Standard XLogin](./IRCu-Undernet/xlogin.tcl)
-- [IRC Operator XLogin](./IRCu-Undernet/xlogin-ircop.tcl)
+- [Standard XLogin](./IRCu%20Undernet/xlogin.tcl)
+- [IRC Operator XLogin](./IRCu%20Undernet/xlogin-ircop.tcl)
 
 Both versions are currently identified as v2.0.0 — Testing.
 
