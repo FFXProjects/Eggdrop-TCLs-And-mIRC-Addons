@@ -6,9 +6,7 @@
 
 A collection of original and carefully modernized Tcl scripts for Eggdrop IRC bots, developed and maintained by **George (aka FireFoX)** under FFX Projects.
 
-The repository brings together tools for IRC channel management, authentication, and network operations. Our goal is to preserve useful IRC-era projects while creating reliable, maintainable tools for today's IRC networks.
-
----
+The repository brings together tools for IRC channel management, authentication, user association and network operations. Our goal is to preserve useful IRC-era projects while creating reliable, maintainable tools for today's IRC networks.
 
 ## Projects
 
@@ -16,10 +14,11 @@ The repository brings together tools for IRC channel management, authentication,
 
 | Project | Version | Testing / Release Status | License / Distribution |
 | --- | --- | --- | --- |
-| [FFX AutoLimit System](./Channel-Management/AutoLimit/) | v0.1.0-alpha | Alpha — Live Tested | MIT |
-| [GiveOP & TakeOP](./Channel-Management/GiveOP/) | v2.0.0 | Live Tested | Distribution Pending |
-| [FFX Ban System — Eggdrop Tcl](./Channel-Management/Ban-System/) | v2.0.0 | Live Tested | Historical Rights Pending |
-| [FFX Ban System — mIRC Addon](./Channel-Management/Ban-System/) | v1.0.0 | Basic Live Integration Tested | See Project Documentation |
+| [FFX AutoLimit System](./Channel-Management/AutoLimit/) | v0.1.0-alpha | Alpha — live tested | MIT |
+| [FFX AKA System](./Channel-Management/AKA/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
+| [GiveOP & TakeOP](./Channel-Management/GiveOP/) | v2.0.0 | Live tested | Distribution pending |
+| [FFX Ban System — Eggdrop Tcl](./Channel-Management/Ban-System/) | v2.0.0 | Live tested; Tcl source distribution pending | Historical rights pending |
+| [FFX Ban System — mIRC Addon](./Channel-Management/Ban-System/) | v1.0.0 | Basic live integration tested | See project documentation |
 
 ### IRCu / Undernet Authentication
 
@@ -32,40 +31,76 @@ The repository brings together tools for IRC channel management, authentication,
 
 ## FFX AutoLimit System
 
-**Latest Release: v0.1.0-alpha — December 20, 2026**
+**Latest release: v0.1.0-alpha — December 20, 2026**
 
 An original, configurable automatic channel limit management system for Eggdrop. The bot adjusts the IRC channel capacity (+l) while respecting configured safeguards, operator decisions, and membership changes.
 
 ### Key Features
 
-- Fixed, Percentage and Hybrid limit calculation
+- Fixed, percentage, and hybrid capacity calculation
 - Independent per-channel settings and persistence
-- Periodic checks, JOIN/PART debounce and cooldown
-- Configurable hysteresis
+- JOIN/PART debounce, periodic checks, cooldown, and hysteresis
 - JOIN flood protection and temporary freeze
-- Operator protection and automatic recovery
-- Manual override and explicit resume
-- Keep, Remove and Restore policies
-- Primary / Standby operation
+- Operator protection and manual override/resume
+- Keep, remove, or safely restore the existing limit on disable
+- Manual primary/standby operation
 - IRC and Partyline management commands
 - Access control and logging levels
-- Channel synchronization and mode safety mechanisms
+- Conservative mode and synchronization safeguards
 
-### Release Information
+**Requirements:** Eggdrop 1.10.x and Tcl 8.6 or newer.
 
-| Property | Details |
-| --- | --- |
-| Version | v0.1.0-alpha |
-| Release Date | December 20, 2026 |
-| Requirements | Eggdrop 1.10.x / Tcl 8.6+ |
-| Test Networks | IRCHistory, DALnet |
-| Regression Tests | 78/78 PASS |
-| License | MIT |
-| Developer | George (aka FireFoX) |
+**Test networks:** IRCHistory (IRCu) and DALnet.
 
-The release remains Alpha pending broader IRCd interoperability and extended-duration testing.
+**Testing:** Live functional testing and 78/78 mocked Tcl regression checks passed. The release remains Alpha pending broader interoperability and extended-duration testing.
 
-[Source Code and Full Documentation](./Channel-Management/AutoLimit/)
+[Source code and full documentation](./Channel-Management/AutoLimit/)
+
+---
+
+## FFX AKA System
+
+**Latest release: v0.1.0-alpha — December 20, 2026**
+
+An original, lightweight Also Known As (AKA) nickname history system for Eggdrop IRC bots.
+
+FFX AKA records nickname associations observed in explicitly monitored channels and provides authorized users with private nickname lookups.
+
+### Key Features
+
+- Lightweight architecture using native Tcl data structures
+- Independent monitoring and query flags per channel
+- Account-based matching where reliable account tracking is available
+- Exact user@host fallback with clear evidence labels
+- Exact nickname searches using the !aka command
+- Private NOTICE replies
+- Global custom permission flag +M
+- Automatic record expiration after 60 days of no observed presence in any monitored channel
+- Automatic database persistence
+- Independent databases per bot and IRC network
+- Single periodic timer
+- No external database dependencies
+- No raw hostmask or account identifier disclosure in query results
+
+### Example
+
+    !aka Testnick
+
+Example response:
+
+    [FFX AKA] Testnick (possible user@host match): testernick
+
+Nickname associations are based on observed evidence and should not be treated as definitive proof of a user's identity.
+
+**Requirements:** Eggdrop 1.10.x and Tcl 8.6 or newer.
+
+**Live test network:** DALnet.
+
+**Testing:** Live functional testing and 29/29 mocked Tcl regression checks passed. Live account-based matching and IRCu compatibility remain to be verified.
+
+**License:** MIT.
+
+[Source code and full documentation](./Channel-Management/AKA/)
 
 ---
 
@@ -75,10 +110,9 @@ Modernized channel operator management utilities for authorized Eggdrop users.
 
 - Version: v2.0.0
 - Access: global custom Eggdrop flag +M
-- Status: Live Tested
-- Distribution: Pending
+- Status: live tested; distribution status pending
 
-[Project Documentation](./Channel-Management/GiveOP/)
+[Project documentation](./Channel-Management/GiveOP/)
 
 ---
 
@@ -88,35 +122,23 @@ A modernization of historical Eggdrop ban management scripts, together with a se
 
 ### Key Features
 
-- Global Ban management
-- Channel Ban management
+- Global and channel ban management across Eggdrop-managed channels
 - Temporary and permanent bans
 - Banlist inspection and search
-- Permission checks
-- Protection mechanisms
-- Companion mIRC graphical controls
+- Permission checks and protection mechanisms
+- Companion mIRC controls
 
-### Version Information
+**Eggdrop Tcl:** v2.0.0 — live tested; historical source distribution clearance pending.
 
-| Component | Version | Testing Status |
-| --- | --- | --- |
-| Eggdrop Tcl | v2.0.0 | Live Tested |
-| mIRC Addon | v1.0.0 | Basic Live Integration Tested |
+**mIRC Addon:** v1.0.0 — basic live integration tested.
 
-Historical Tcl source distribution clearance remains pending.
-
-[Project, Documentation and Credits](./Channel-Management/Ban-System/)
+[Project, documentation and credits](./Channel-Management/Ban-System/)
 
 ### Historical Attribution
 
-**Original Creator & Coder:**  
-rmm (circa 2002)
-
-**Historical Developers & Contributors:**  
-Desolator & immortal
-
-**Revision Coder & Current Maintainer:**  
-George (aka FireFoX)
+- **Original creator and coder:** rmm (circa 2002)
+- **Historical developers and contributors:** Desolator & immortal
+- **Revision coder and current maintainer:** George (aka FireFoX)
 
 Historical contributions and distribution rights are respected. Modernization does not establish ownership of historical source code.
 
@@ -126,83 +148,81 @@ Historical contributions and distribution rights are respected. Modernization do
 
 Authentication utilities for IRCu / Undernet services.
 
-### XLogin — Standard
+- [Standard XLogin](./IRCu-Undernet/xlogin.tcl)
+- [IRC Operator XLogin](./IRCu-Undernet/xlogin-ircop.tcl)
 
-- Version: v2.0.0
-- Status: Testing
-- License: MIT
-
-[Source Code](./IRCu-Undernet/xlogin.tcl)
-
-### XLogin — IRC Operator
-
-- Version: v2.0.0
-- Status: Testing
-- License: MIT
-
-[Source Code](./IRCu-Undernet/xlogin-ircop.tcl)
+Both versions are currently identified as v2.0.0 — Testing.
 
 Configure authentication settings carefully and follow the requirements of your IRC network.
 
 ---
 
+## Development Philosophy
+
+FFX Projects focuses on creating and maintaining IRC software that balances traditional IRC functionality with modern development practices.
+
+Our development principles include:
+
+- Lightweight and efficient implementations
+- Modular and maintainable code
+- Security-conscious design
+- User-configurable behavior
+- Independent per-channel settings where applicable
+- Compatibility with modern Eggdrop versions
+- Broad IRC daemon compatibility where possible
+- Controlled testing before public releases
+- Respect for historical developers and original contributions
+
 ## Access Control
 
 Scripts use Eggdrop's native user records and permission flags.
 
-Some legacy management scripts use the independent global custom flags +M and +N. Follow each individual project's documentation when assigning permissions.
+Some legacy management scripts use the independent global custom flags +M and +N; follow each individual project's documentation when assigning permissions.
 
-FFX AutoLimit uses native global and channel owner/master flags for write access, with channel operators receiving read-only access.
+FFX AutoLimit uses native global/channel owner and master flags for write access, with channel operators receiving read-only access.
+
+FFX AKA uses the configurable global custom flag +M for authorized nickname lookups.
 
 Always restrict privileged access to trusted users.
 
----
-
 ## Compatibility and Testing
 
-The primary test networks for active FFX Eggdrop development are:
+IRCHistory and DALnet are the primary test networks for active FFX Eggdrop development.
 
-- **IRCHistory — IRCu**
-- **DALnet**
+| Project | Live Testing |
+| --- | --- |
+| FFX AutoLimit System | IRCHistory and DALnet |
+| FFX AKA System | DALnet |
 
 Older utilities retain their network-specific requirements and testing status.
 
-Compatibility with every IRC daemon, service implementation, or Eggdrop configuration is not guaranteed.
-
-Test each script on channels that you administer before using it in production.
-
----
+Compatibility with every IRC daemon, service implementation, or Eggdrop configuration is not guaranteed. Test each script on channels that you administer before using it in production.
 
 ## Installation
 
 1. Open the desired project directory.
-2. Read its individual README, requirements, license and release notes.
+2. Read its individual README, requirements, license, and release notes.
 3. Copy the appropriate Tcl file to your Eggdrop scripts directory.
 4. Configure the script and add its source line to your Eggdrop configuration.
 5. Rehash or restart the bot as instructed by the project.
-6. Verify permissions, settings and behavior in a controlled environment.
+6. Verify permissions, settings, and behavior in a controlled environment.
 
-Never publish actual credentials, passwords, private keys or sensitive configuration values.
-
----
+Never publish actual credentials, passwords, private keys, private databases, or sensitive configuration values.
 
 ## Licensing
 
 Licensing is defined **per project**. Do not assume that one license applies to every file in this repository.
 
-- **FFX AutoLimit System:** MIT License
-- **XLogin Utilities:** MIT License
-- **Historical and modernized legacy projects:** See their individual copyright, credits and distribution notices.
+- FFX AutoLimit System: MIT License.
+- FFX AKA System: MIT License.
+- XLogin utilities: MIT License.
+- Historical or modernized legacy projects: see their individual copyright, credits, and distribution notices.
 
 Where distribution clearance is pending, the relevant testing status does not represent permission to redistribute historical code.
 
-All applicable rights remain with their respective copyright holders.
-
----
-
 ## Feedback and Bug Reports
 
-Bug reports, compatibility feedback and feature suggestions are welcome through [GitHub Issues](https://github.com/FFXProjects/Eggdrop-TCLs/issues).
+Bug reports, compatibility feedback, and feature suggestions are welcome through [GitHub Issues](https://github.com/FFXProjects/Eggdrop-TCLs/issues).
 
 Please include:
 
@@ -214,29 +234,21 @@ Please include:
 
 Remove any sensitive information before posting.
 
----
-
-## Developer & Maintainer
+## Maintainer
 
 **George (aka FireFoX)**
 
-Independent Developer & IRC Enthusiast
-
+Independent Developer & IRC Enthusiast  
 Founder of FFX Projects
-
----
 
 ## Official Websites
 
 - [FFX Projects](https://ffxprojects.site)
 - [IRCHistory.eu](https://irchistory.eu)
-- [FFX Projects — GitHub Profile](https://github.com/FFXProjects)
-- [Eggdrop-TCLs — GitHub Repository](https://github.com/FFXProjects/Eggdrop-TCLs)
+- [FFX Projects on GitHub](https://github.com/FFXProjects)
 
 ---
 
 **FFX PROJECTS | IRCHISTORY.EU — 2026**
-
-*Preserving the past, building the future.*
 
 *Where it all begun... IRC is still here.*
