@@ -1,10 +1,10 @@
-# FFX Eggdrop TCLs
+# FFX Eggdrop TCLs & mIRC Addons
 
 **FFX Projects | IRCHistory.eu**
 
 *Preserving the past, building the future.*
 
-A collection of original and carefully modernized Tcl scripts for Eggdrop IRC bots, developed and maintained by **George (aka FireFoX)** under FFX Projects.
+A collection of original and carefully modernized Tcl scripts for Eggdrop IRC bots and mIRC addons, developed and maintained by **George (aka FireFoX)** under FFX Projects.
 
 The repository brings together tools for IRC channel management, authentication, user association and network operations. Our goal is to preserve useful IRC-era projects while creating reliable, maintainable tools for today's IRC networks.
 
@@ -21,12 +21,12 @@ The repository brings together tools for IRC channel management, authentication,
 | [FFX Ban System — Eggdrop Tcl](./Channel%20Management/Ban%20System/) | v2.0.0 | Live tested; Tcl source distribution pending | Historical rights pending |
 | [FFX Ban System — mIRC Addon](./Channel%20Management/Ban%20System/) | v1.0.0 | Basic live integration tested | See project documentation |
 
-### IRCu / Undernet Authentication
+### IRCu Scripts
 
 | Project | Version | Status | License |
 | --- | --- | --- | --- |
-| [XLogin — Standard](./IRCu%20Undernet/xlogin.tcl) | v2.0.0 | Testing | MIT |
-| [XLogin — IRC Operator](./IRCu%20Undernet/xlogin-ircop.tcl) | v2.0.0 | Testing | MIT |
+| [XLogin — Standard](./IRCu%20Scripts/xlogin.tcl) | v2.0.0 | Testing | MIT |
+| [XLogin — IRC Operator](./IRCu%20Scripts/xlogin-ircop.tcl) | v2.0.0 | Testing | MIT |
 
 ---
 
@@ -196,10 +196,10 @@ Historical contributions and distribution rights are respected. Modernization do
 
 ## XLogin
 
-Authentication utilities for IRCu / Undernet services.
+Authentication utilities for compatible IRCu and GNUWorld service implementations.
 
-- [Standard XLogin](./IRCu%20Undernet/xlogin.tcl)
-- [IRC Operator XLogin](./IRCu%20Undernet/xlogin-ircop.tcl)
+- [Standard XLogin](./IRCu%20Scripts/xlogin.tcl)
+- [IRC Operator XLogin](./IRCu%20Scripts/xlogin-ircop.tcl)
 
 Both versions are currently identified as v2.0.0 — Testing.
 
@@ -241,9 +241,12 @@ Some legacy management scripts use the independent global custom flags +M and +N
 
 Always restrict privileged access to trusted users.
 
-## Compatibility and Testing
+## Official Testing Networks
 
-IRCHistory and DALnet are the primary test networks for active FFX Eggdrop development.
+All active FFX Eggdrop and mIRC addon development uses the following official testing networks:
+
+- **IRCHistory** — IRCu environment
+- **DALnet**
 
 | Project | Live Testing | Mocked Regression Tests |
 | --- | --- | --- |
@@ -264,6 +267,8 @@ Compatibility with every IRC daemon, service implementation, or Eggdrop configur
 5. Rehash or restart the bot as instructed by the project.
 6. Verify permissions, settings, and behavior in a controlled environment.
 
+For mIRC addons, follow the installation instructions provided within each individual project.
+
 Never publish actual credentials, passwords, private keys, private databases, or sensitive configuration values.
 
 ## Licensing
@@ -280,12 +285,12 @@ Where distribution clearance is pending, the relevant testing status does not re
 
 ## Feedback and Bug Reports
 
-Bug reports, compatibility feedback, and feature suggestions are welcome through [GitHub Issues](https://github.com/FFXProjects/Eggdrop-TCLs/issues).
+Bug reports, compatibility feedback, and feature suggestions are welcome through [GitHub Issues](https://github.com/FFXProjects/Eggdrop-TCLs-And-mIRC-Addons/issues).
 
 Please include:
 
 - Project name and version
-- Eggdrop and Tcl versions
+- Eggdrop, Tcl or mIRC version, as applicable
 - IRC network and daemon, where known
 - Reproduction steps
 - Relevant error messages
