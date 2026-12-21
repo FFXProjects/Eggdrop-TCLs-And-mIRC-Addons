@@ -17,6 +17,7 @@ The repository brings together tools for IRC channel management, authentication,
 | [FFX AutoLimit System](./Channel%20Management/AutoLimit/) | v0.1.0-alpha | Alpha — live tested | MIT |
 | [FFX AKA System](./Channel%20Management/AKA%20System/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
 | [FFX AutoInvite](./Channel%20Management/Command%20Channel%20Invite/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
+| [FFX KeepOut](./Channel%20Management/KeepOut/) | v0.1.0-alpha | Alpha — live tested on DALnet | MIT |
 | [GiveOP & TakeOP](./Channel%20Management/GiveOP/) | v2.0.0 | Live tested | Distribution pending |
 | [FFX Ban System — Eggdrop Tcl](./Channel%20Management/Ban%20System/) | v2.0.0 | Live tested; Tcl source distribution pending | Historical rights pending |
 | [FFX Ban System — mIRC Addon](./Channel%20Management/Ban%20System/) | v1.0.0 | Basic live integration tested | See project documentation |
@@ -154,6 +155,64 @@ Authorized users will receive an invitation to the configured destination when t
 
 ---
 
+## FFX KeepOut
+
+**Latest release: v0.1.0-alpha — December 21, 2026**
+
+A lightweight restricted-channel protection utility for Eggdrop IRC bots.
+
+FFX KeepOut protects invite-only (+i) and keyed (+k) channels by removing unauthorized users who enter an explicitly protected channel.
+
+### Key Features
+
+- Independent per-channel activation
+- Invite-only (+i) channel protection
+- Keyed (+k) channel protection
+- Configurable global or local permission flag
+- Global or local +I permission by default
+- Kick-only mode by default
+- Optional temporary channel bans
+- Configurable native Eggdrop ban masks
+- Automatic ban expiration through Eggdrop
+- JOIN and REJN event handling
+- Operator status verification
+- Compatibility with FFX AutoInvite
+- No custom timers
+- No separate databases
+- No external Tcl libraries
+
+### Example
+
+Grant access to an authorized user:
+
+    .chattr YourHandle |+I #RestrictedChannel
+
+Enable KeepOut:
+
+    .chanset #RestrictedChannel +ffxkeepout
+
+Disable KeepOut:
+
+    .chanset #RestrictedChannel -ffxkeepout
+
+Protection applies only when the channel has +i or +k enabled and the bot holds operator status.
+
+Authorized users must have the configured permission before protection is enabled. Use one enforcing bot per channel.
+
+**Requirements:** Eggdrop 1.10.x and Tcl 8.6 or newer.
+
+**Live test network:** DALnet.
+
+**Testing:** Live tests confirmed unauthorized user removal, authorized access, AutoInvite integration, temporary ban creation and expiration, and keyed-channel removal. All 16/16 mocked Tcl regression checks passed. Actual netsplit return behavior and broader IRCd compatibility remain to be live-tested. See the project README for additional testing observations.
+
+**Historical reference:** keepout.tcl v1.3, originally developed by slennox.
+
+**License:** MIT, applicable to the independent FFX implementation.
+
+[Source code and full documentation](./Channel%20Management/KeepOut/)
+
+---
+
 ## GiveOP & TakeOP
 
 Modernized channel operator management utilities for authorized Eggdrop users.
@@ -236,6 +295,7 @@ Some legacy management scripts use the independent global custom flags +M and +N
 | FFX AutoLimit | Native global/channel owner and master flags; operator read-only access |
 | FFX AKA | Configurable global custom flag +M |
 | FFX AutoInvite | Configurable local custom flag +I |
+| FFX KeepOut | Configurable global or local custom flag +I |
 | GiveOP & TakeOP | Global custom flag +M |
 | FFX Ban System | See individual project documentation |
 
@@ -253,6 +313,8 @@ All active FFX Eggdrop and mIRC addon development uses the following official te
 | FFX AutoLimit System | IRCHistory and DALnet | 78/78 PASS |
 | FFX AKA System | DALnet | 29/29 PASS |
 | FFX AutoInvite | DALnet | 11/11 PASS |
+| FFX KeepOut | DALnet | 16/16 PASS |
+| **Total** | | **134/134 PASS** |
 
 Older utilities retain their network-specific requirements and testing status.
 
@@ -278,6 +340,7 @@ Licensing is defined **per project**. Do not assume that one license applies to 
 - FFX AutoLimit System: MIT License.
 - FFX AKA System: MIT License.
 - FFX AutoInvite: MIT License, applicable to the independent FFX implementation.
+- FFX KeepOut: MIT License, applicable to the independent FFX implementation.
 - XLogin utilities: MIT License.
 - Historical or modernized legacy projects: see their individual copyright, credits, and distribution notices.
 
