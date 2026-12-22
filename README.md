@@ -21,7 +21,7 @@ Our mission is to preserve the spirit of classic IRC while developing reliable, 
 | [FFX AKA System](./Channel%20Management/AKA%20System/) | v0.1.0-alpha | Alpha — Live tested |
 | [FFX AutoInvite](./Channel%20Management/Command%20Channel%20Invite/) | v0.1.0-alpha | Alpha — Live tested |
 | [FFX KeepOut](./Channel%20Management/KeepOut/) | v0.1.0-alpha | Alpha — Live tested |
-| [FFX Channel TimeLimit](./Channel%20Management/Channel%20TimeLimit/) | v0.1.0-alpha | Alpha — Live tested |
+| [FFX Channel TimeLimit](./Channel%20Management/Help%20Channel%20Timed%20Presence/) | v0.1.0-alpha | Alpha — Live tested |
 | [GiveOP & TakeOP](./Channel%20Management/GiveOP/) | v2.0.0 | Live tested |
 | [FFX Ban System — Eggdrop Tcl](./Channel%20Management/Ban%20System/) | v2.0.0 | Live tested |
 | [FFX Ban System — mIRC Addon](./Channel%20Management/Ban%20System/) | v1.0.0 | Basic integration tested |
@@ -176,7 +176,7 @@ The script invites recognized users with the required local Eggdrop flag to a pr
 - Local Eggdrop flag authorization
 - Default custom access flag: +I
 - Destination operator status verification
-- Duplicate invitation prevention for users already present
+- Skips users already present in the destination
 - Private invitation notifications
 - No additional timers
 - No database or external dependencies
@@ -261,7 +261,7 @@ Always grant access to authorized users before enabling protection.
 
 ---
 
-## FFX Channel TimeLimit
+## FFX Channel TimeLimit — Help Channel Timed Presence
 
 **Latest release: v0.1.0-alpha**
 
@@ -356,7 +356,7 @@ The original script was developed in 2012. The modernized FFX implementation was
 
 **License:** MIT for the modern FFX implementation and documentation.
 
-[Source code and documentation](./Channel%20Management/Channel%20TimeLimit/)
+[Source code and documentation](./Channel%20Management/Help%20Channel%20Timed%20Presence/)
 
 ---
 
@@ -713,7 +713,7 @@ Please preserve applicable copyright and attribution notices when redistributing
 
 ## 🐛 Bug Reports & Suggestions
 
-Bug reports, feature suggestions and compatibility feedback are welcome through the Issues section of this repository.
+Bug reports, feature suggestions and compatibility feedback are welcome through the [Issues section](https://github.com/FFXProjects/Eggdrop-TCLs-And-mIRC-Addons/issues) of this repository.
 
 When reporting a problem, please include:
 
