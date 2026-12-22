@@ -31,14 +31,14 @@ Our mission is to preserve the spirit of classic IRC while developing reliable, 
 
 | Project | Version | Status |
 |---|---|---|
-| [FFX YouTube](./Entertainment/) | v0.1.0-alpha | Alpha — Live tested |
+| [FFX YouTube](./Entertainment/YouTube/) | v0.1.0-alpha | Alpha — Live tested |
 
 ### IRCu Scripts
 
 | Project | Version | Status |
 |---|---|---|
-| [XLogin — Standard](./IRCu%20Scripts/xlogin.tcl) | v2.0.0 | Testing |
-| [XLogin — IRC Operator](./IRCu%20Scripts/xlogin-ircop.tcl) | v2.0.0 | Testing |
+| [XLogin — Standard](./IRCu%20Scripts/XLogin/xlogin.tcl) | v2.0.0 | Testing |
+| [XLogin — IRC Operator](./IRCu%20Scripts/XLogin/xlogin-ircop.tcl) | v2.0.0 | Testing |
 
 ### Upcoming Projects
 
@@ -564,7 +564,7 @@ FFX YouTube is an independent modern implementation using yt-dlp for metadata re
 
 **License:** MIT for the FFX implementation.
 
-[Source code and documentation](./Entertainment/)
+[Source code and documentation](./Entertainment/YouTube/)
 
 ---
 
@@ -578,7 +578,7 @@ Authentication utilities designed for IRCu-based network environments.
 
 Authentication automation for standard IRC service accounts.
 
-[Source code](./IRCu%20Scripts/xlogin.tcl)
+[Source code](./IRCu%20Scripts/XLogin/xlogin.tcl)
 
 ### XLogin — IRC Operator
 
@@ -586,11 +586,13 @@ Authentication automation for standard IRC service accounts.
 
 Authentication utilities intended for authorized IRC network operators.
 
-[Source code](./IRCu%20Scripts/xlogin-ircop.tcl)
+[Source code](./IRCu%20Scripts/XLogin/xlogin-ircop.tcl)
 
 **Status:** Testing.
 
 Always configure authentication settings according to your network's requirements.
+
+[Project documentation](./IRCu%20Scripts/XLogin/)
 
 ---
 
