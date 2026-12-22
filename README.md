@@ -22,6 +22,7 @@ Our mission is to preserve the spirit of classic IRC while developing reliable, 
 | [FFX AutoInvite](./Channel%20Management/Command%20Channel%20Invite/) | v0.1.0-alpha | Alpha — Live tested |
 | [FFX KeepOut](./Channel%20Management/KeepOut/) | v0.1.0-alpha | Alpha — Live tested |
 | [FFX Channel TimeLimit](./Channel%20Management/Help%20Channel%20Timed%20Presence/) | v0.1.0-alpha | Alpha — Live tested |
+| [FFX Whois](./Channel%20Management/WHOIS%20Script/) | v0.1.0-alpha | Alpha — Live tested |
 | [GiveOP & TakeOP](./Channel%20Management/GiveOP/) | v2.0.0 | Live tested |
 | [FFX Ban System — Eggdrop Tcl](./Channel%20Management/Ban%20System/) | v2.0.0 | Live tested |
 | [FFX Ban System — mIRC Addon](./Channel%20Management/Ban%20System/) | v1.0.0 | Basic integration tested |
@@ -360,6 +361,98 @@ The original script was developed in 2012. The modernized FFX implementation was
 
 ---
 
+## FFX Whois
+
+**Latest release: v0.1.0-alpha**
+
+A lightweight IRC WHOIS utility designed to provide nickname information through private NOTICE messages without flooding the channel.
+
+The modern implementation preserves the original WHOIS script's color palette and all thirteen supported IRC numerics while introducing safer request handling and a little IRC humor.
+
+### Features
+
+- Simple !whois command
+- Independent per-channel activation
+- Private NOTICE replies
+- Original WHOIS color formatting
+- Host and ident information
+- Realname information
+- Connected IRC server
+- Visible channel membership
+- Connection and idle time when supplied by the IRCd
+- Away status and messages
+- IRC Operator information
+- Registered nickname information
+- Secure connection information
+- Additional IRCd-specific WHOIS notes
+- Unknown nickname handling
+- Single active WHOIS request per bot
+- Configurable request timeout and cooldown
+- Requester presence and user@host validation
+- Humorous self-WHOIS and bot-WHOIS responses
+- No database or external dependencies
+
+### Default Settings
+
+| Setting | Default |
+|---|---|
+| Request timeout | 20 seconds |
+| Cooldown | 5 seconds |
+| WHOIS response type | Private NOTICE |
+| Special responses | Public channel messages |
+
+### Activation
+
+```text
+.chanset #channel +whois
+```
+
+### Usage
+
+```text
+!whois Nickname
+```
+
+Example response:
+
+```text
+[Whois] Host: ExampleNick (ident@example.invalid) Realname: Example User
+[Whois] Channels: @#help #chat
+[Whois] Server: irc.example.invalid
+[Whois] Services: Registered Nick
+```
+
+The available information depends on the IRC daemon, the target user's visibility and the numerics returned by the server.
+
+### Special Responses
+
+When users attempt to WHOIS themselves:
+
+> Hmmm Nickname why are you trying to /whois yourself? Need reassurance? :P
+
+When users attempt to WHOIS the bot:
+
+> Hmmm Nickname i am right here you know! Try /whois BotNick you may be surprised!!!
+
+The script automatically substitutes the actual user and bot nicknames.
+
+These two public responses do not initiate an actual WHOIS request.
+
+### Credits
+
+- **Historical reference:** whois.tcl by Ford_Lawnmower.
+- **Independent FFX implementation:** George (aka FireFoX).
+
+**Testing:** Live-tested on DALnet. Private replies, normal and unknown nickname responses, and both special messages were successfully verified. All 74 mocked Tcl regression assertions passed.
+
+Additional numerics and IRCds remain pending broader live verification.
+
+**License:** MIT for the independent FFX implementation.
+
+[Source code and documentation](./Channel%20Management/WHOIS%20Script/)
+
+---
+
 ## GiveOP & TakeOP
 
 **Latest version: v2.0.0**
@@ -673,6 +766,7 @@ When deploying IRC automation tools:
 - Use encrypted or securely tunneled connections where appropriate.
 - Protect local databases and configuration files.
 - Inform users about monitoring and nickname-history retention where applicable.
+- Avoid exposing privileged WHOIS information.
 - Test automated kick and ban functionality in controlled channels.
 - Review interactions between multiple moderation scripts.
 - Keep Eggdrop, Tcl and external dependencies updated.
