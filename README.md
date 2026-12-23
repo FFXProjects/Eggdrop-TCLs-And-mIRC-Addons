@@ -32,6 +32,7 @@ Our mission is to preserve the spirit of IRC while developing lightweight, relia
 | Project | Version | Status |
 | --- | --- | --- |
 | [FFX Services Info](./Network%20Management/Services%20Info/) | v0.1.0-alpha | Alpha — Live Tested |
+| [FFX Report System](./Network%20Management/Report%20System/) | v0.1.0-alpha | Alpha — Live Tested |
 
 ### Entertainment
 
@@ -50,17 +51,19 @@ Our mission is to preserve the spirit of IRC while developing lightweight, relia
 
 ## 🆕 Latest Release
 
-### FFX Services Info v0.1.0-alpha
+### FFX Report System v0.1.0-alpha
 
 **Release date:** December 23, 2026
 
-An original, lightweight IRC services information utility featuring automatic service detection and a unified INFO command.
+A centralized channel report and staff acknowledgement system designed for IRC networks and communities.
 
-Live-tested on IRCHistory and DALnet.
+Featuring configurable reporting channels, rolling rate limits, permission-based acknowledgements and self-report protection.
 
-**94/94 mocked Tcl regression assertions passed.**
+Live-tested on DALnet.
 
-[Source Code](./Network%20Management/Services%20Info/FFX-Services-Info-v0.1.0-alpha.tcl) | [Documentation](./Network%20Management/Services%20Info/README.md) | [Release Notes](./Network%20Management/Services%20Info/RELEASE-NOTES.md)
+**54/54 mocked Tcl regression assertions passed.**
+
+[Source Code](./Network%20Management/Report%20System/FFX-Report-v0.1.0-alpha.tcl) | [Documentation](./Network%20Management/Report%20System/README.md) | [Release Notes](./Network%20Management/Report%20System/RELEASE-NOTES.md)
 
 ---
 
@@ -232,6 +235,7 @@ The script helps maintain channel availability by applying configurable time lim
 - Configurable departure period after -v.
 - Helper exemptions.
 - Temporary bans upon session expiration.
+- Ban enforcement even if a visitor leaves before their session expires.
 - Pending enforcement when the bot loses operator status.
 - Owner notifications when operator status is lost.
 - Humorous channel reminder requesting restoration of operator status.
@@ -470,6 +474,135 @@ Additional visible GNUWorld account fields, live owner alert delivery and broade
 
 ---
 
+## FFX Report System
+
+**Version:** v0.1.0-alpha
+
+A lightweight centralized channel report and acknowledgement system for IRC networks, help channels and network management teams.
+
+Users can request staff assistance from a designated help channel, while authorized staff receive and acknowledge reports from a separate staff channel.
+
+### Features
+
+- Configurable centralized help channel.
+- Configurable staff channel.
+- Per-channel report eligibility.
+- Case-insensitive IRC channel matching.
+- Maximum of three reports per target channel within ten minutes.
+- Configurable rolling rate limit.
+- Private submission confirmations.
+- Staff acknowledgement restricted to local Eggdrop +o.
+- One public acknowledgement per reported channel.
+- One private acknowledgement NOTICE per recognized reporter.
+- Automatic pending report expiration.
+- Nickname change tracking.
+- Humorous self-report response.
+- Temporary suppression of repeated invalid nickname reports.
+- No automatic kicks or bans.
+- No database or external dependencies.
+
+### Default Configuration
+
+| Setting | Default |
+| --- | --- |
+| Maximum reports per channel | 3 |
+| Rolling report window | 10 minutes |
+| Pending report lifetime | 60 minutes |
+| Self-report cooldown | 2 minutes |
+| Staff acknowledgement permission | Local +o |
+
+### Channel Configuration
+
+Define the centralized reporting channels:
+
+```tcl
+variable help_channel "#YourHelpChannel"
+variable staff_channel "#YourStaffChannel"
+```
+
+Enable reporting for the desired channels:
+
+```text
+.chanset #channel +chanreport
+```
+
+The +chanreport flag determines whether a channel can be reported.
+
+Report submission remains restricted to the configured help channel.
+
+### Report Submission
+
+```text
+!report #channel Reason
+```
+
+The staff receives a report containing the requester's nickname, the reported channel and the supplied reason.
+
+The requester receives a private confirmation.
+
+### Staff Acknowledgement
+
+```text
+!repack #channel
+```
+
+This command is restricted to users with the local Eggdrop +o flag in the staff channel.
+
+```text
+.chattr Handle |+o #StaffChannel
+```
+
+All pending reports for the specified channel are acknowledged together.
+
+The help channel receives one public acknowledgement, and each eligible reporter receives one private NOTICE.
+
+Acknowledgement confirms receipt of the reports, not resolution of the reported issue.
+
+### Anti-Abuse Protection
+
+- Maximum of three accepted reports per target channel in a rolling ten-minute period.
+- Acknowledgement does not reset the rate limit.
+- Unknown or disabled channels are rejected.
+- Nickname reports are not accepted.
+- Missing reasons are rejected.
+- Invalid requests do not consume report quota.
+- Self-report attempts trigger a humorous response and a two-minute cooldown on non-channel reports.
+- Valid channel reports remain available during that cooldown.
+
+### Example Self-Report Response
+
+```text
+[FFX Report] hmmm Nickname, it seems like you want to report yourself. I get it you are honest but please!
+```
+
+### Privacy
+
+Reports are forwarded only to the configured staff channel. Raw reporter hostmasks are not included in forwarded messages.
+
+Pending records are stored in memory and automatically expire. No persistent report database is created.
+
+Private acknowledgement notices require the reporter to remain recognizable in the help channel.
+
+### Historical Credits
+
+Historical origin: **IrCQNet ChanOps Report System**.
+
+- **Original author:** Unknown; possibly rmm.
+- **Historical revision:** George (aka FireFoX), 2012.
+- **Independent modern implementation:** FireFoX / FFX Projects, 2026.
+
+### Testing
+
+Core functionality successfully live-tested on DALnet.
+
+**54/54 mocked Tcl regression assertions passed.**
+
+Broader IRCd compatibility remains pending live verification.
+
+[Source code and documentation](./Network%20Management/Report%20System/)
+
+---
+
 # Entertainment
 
 ## FFX YouTube
@@ -596,9 +729,12 @@ FFX scripts use Eggdrop's native user records, channel settings and permission f
 | +H | Help channel helper exemption |
 | +n | Native Eggdrop owner permission |
 | +m | Native Eggdrop master permission |
+| +o | Native Eggdrop operator permission |
 | +f | Native Eggdrop Friend flag |
 
 Custom flags are case-sensitive and are not interchangeable with native lowercase Eggdrop flags.
+
+Global permissions and channel-specific permissions are independent where required by the individual project.
 
 Always consult the individual project documentation before assigning permissions.
 
@@ -619,13 +755,13 @@ Always consult the individual project documentation before assigning permissions
 Example:
 
 ```tcl
-source scripts/FFX-Services-Info-v0.1.0-alpha.tcl
+source scripts/FFX-Report-v0.1.0-alpha.tcl
 ```
 
 Example channel activation:
 
 ```text
-.chanset #channel +ffxinfo
+.chanset #channel +chanreport
 ```
 
 Use the appropriate Eggdrop save commands to persist user and channel settings.
@@ -687,6 +823,7 @@ Alpha software should initially be deployed in controlled environments.
 - Protect bot userfiles, databases and credentials.
 - Do not publish private configuration files.
 - Keep IRC monitoring limited to authorized channels.
+- Restrict reporting and staff channels to appropriate management scopes.
 - Respect network policies and user privacy.
 - Use secure connectivity wherever supported.
 - Review historical scripts before deployment.
@@ -703,6 +840,8 @@ Licensing is defined separately for each project.
 Original FFX alpha implementations are distributed under their included licenses, generally the MIT License.
 
 Historical references, contributing developers and original creators remain credited in the applicable project documentation.
+
+Where historical authorship is uncertain, it is identified as unconfirmed rather than attributed without evidence.
 
 We believe that preserving IRC software history also means respecting the people who contributed to it.
 
